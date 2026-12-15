@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Sheet</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="editor-view" hidden>
+    <header class="top-bar no-print">
+      <h1>Call Sheet</h1>
+    </header>
+
+    <section class="card" aria-labelledby="shoot-heading">
+      <h2 id="shoot-heading">Shoot Day</h2>
+      <div class="grid-3">
+        <label>Date
+          <input type="date" id="shoot-date" required>
+        </label>
+        <label>Location
+          <input type="text" id="shoot-location" placeholder="Fort Kochi" required>
+        </label>
+        <label>General Call
+          <input type="time" id="general-call" required>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cast-heading">
+      <h2 id="cast-heading">Cast</h2>
+      <div id="cast-list" class="row-list"></div>
+      <form id="add-cast-form" class="add-form" novalidate>
+        <label>Name
+          <input type="text" id="cast-name" placeholder="Actor name" required>
+        </label>
+        <label>Character
+          <input type="text" id="cast-character" placeholder="Character" required>
+        </label>
+        <label>Call Time
+          <input type="time" id="cast-time" required>
+        </label>
+        <button type="submit" class="btn-secondary">Add cast</button>
+      </form>
+      <p id="cast-error" class="error" role="alert"></p>
+    </section>
+
+    <section class="card" aria-labelledby="scenes-heading">
+      <h2 id="scenes-heading">Scenes</h2>
+      <div id="scenes-list" class="row-list"></div>
+      <form id="add-scene-form" class="add-form" novalidate>
+        <label>Scene #
+          <input type="text" id="scene-number" placeholder="12A" required>
+        </label>
+        <label>Description
+          <input type="text" id="scene-desc" placeholder="Kitchen argument" required>
+        </label>
+        <label>Time
+          <input type="time" id="scene-time" required>
+        </label>
+        <button type="submit" class="btn-secondary">Add scene</button>
+      </form>
+      <p id="scene-error" class="error" role="alert"></p>
+    </section>
+
+    <p id="editor-error" class="error" role="alert"></p>
+    <p id="share-status" class="status" role="status"></p>
+
+    <div class="actions no-print">
+      <button type="button" id="btn-preview" class="btn-primary">Preview</button>
+      <button type="button" id="btn-share" class="btn-primary">Share link</button>
+      <button type="button" id="btn-print-editor" class="btn-secondary">Print</button>
+      <button type="button" id="btn-clear" class="btn-danger">Clear</button>
+    </div>
+  </main>
+
+  <main id="sheet-view" hidden>
+    <section id="sheet-error" class="card" hidden>
+      <h2>Cannot open call sheet</h2>
+      <p>This link is broken, incomplete, or not a valid call sheet.</p>
+      <div class="actions no-print">
+        <button type="button" id="btn-open-editor" class="btn-primary">Open editor</button>
+      </div>
+    </section>
+
+    <article id="sheet-content" hidden>
+      <header class="sheet-header card">
+        <p class="eyebrow">CALL SHEET</p>
+        <h1 id="view-date"></h1>
+        <p id="view-location" class="sheet-location"></p>
+        <p class="sheet-call">General Call: <strong id="view-call"></strong></p>
+      </header>
+
+      <section class="card">
+        <h2>Cast Calls</h2>
+        <ul id="view-cast" class="sheet-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Schedule</h2>
+        <ul id="view-scenes" class="sheet-list"></ul>
+      </section>
+
+      <div id="copy-confirm" class="confirm-bar no-print" hidden>
+        <span>Replace your saved draft with this sheet?</span>
+        <div class="confirm-actions">
+          <button type="button" id="btn-confirm-replace" class="btn-danger">Replace</button>
+          <button type="button" id="btn-cancel-replace" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" id="btn-print-sheet" class="btn-primary">Print</button>
+        <button type="button" id="btn-edit-copy" class="btn-secondary">Edit a copy</button>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
